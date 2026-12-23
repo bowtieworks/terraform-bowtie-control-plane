@@ -1,18 +1,44 @@
-## Bowtie Controller Appliances & Configuration Terraform
+# Bowtie Controllers on AWS
 
-A quickstart-type module for deploying a highly available bowtie control plane.
+A quickstart Terraform module that builds a highly available set of Bowtie
+Controllers on **AWS**, then applies a starting configuration to them.
 
-This currently supports AWS to have one-step control plane installation and configuration. This is a "batteries-included" type installation. You are of course able to build your own modules on top of `terraform-provider-bowtie`, optionally chosing any other providers you need. 
+## Is this the right place?
 
-Copyright &copy; 2023 Bowtie Works, Inc. Licensed under Apache License 2.0
+| You want to | Use |
+| --- | --- |
+| Manage a Bowtie deployment you already have, on any cloud or on premises | The [Bowtie provider](https://registry.terraform.io/providers/bowtieworks/bowtie/latest/docs) |
+| Build new Controllers on AWS | This module |
+| Build new Controllers on Azure or Google Cloud, or start from example code on AWS | The [starter kits](https://github.com/bowtieworks/terraform-cloud-starter-kits) |
 
-### Terraform
+The provider does not depend on AWS or on this module. It connects to a Bowtie
+Controller wherever that Controller runs, and manages policies, resources, user
+and device groups, approvals, sites, DNS, and organization settings.
 
-To succeed, you’ll need:
+## Before you start
 
-- Access to an AWS account -- my quick litmus test is `aws s3 ls` to confirm I’m in the right place and authenticated.
-- A pre-existing Route53 zone to tinker inside of. We call our test organization, `rock.associates` in any examples you may see. That should stand in for your organization and DNS Zone.
+You need:
 
-#### Example Use
+- An AWS account, with credentials that Terraform can use. Run
+  `aws sts get-caller-identity` to check which account you are signed in to.
+- A public Route 53 zone for the Controllers' hostnames. If you host DNS
+  elsewhere, set `operate_route53 = false` on the `aws_vpc` module and create
+  the records yourself.
 
-Check `examples` folder for a complete quickstart
+## Example
+
+See [`examples/quickstart`](./examples/quickstart) for Controllers in two AWS
+regions. The examples use `example.com` and `rock.associates` as stand-ins for
+your own domain.
+
+## Provider version
+
+This module requires version 0.6.0 of the Bowtie provider. Terraform allows one
+version of a provider in each configuration, so features added since then are
+not available in the configuration that uses this module. To use them, manage
+your policies and settings from a separate Terraform configuration with the
+current provider.
+
+## License
+
+Copyright &copy; 2023 Bowtie Works, Inc. Licensed under the Apache License 2.0.
